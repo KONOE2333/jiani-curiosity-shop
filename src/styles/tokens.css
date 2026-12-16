@@ -1,0 +1,35 @@
+:root {
+  /* Core brand & paper surfaces */
+  --paper-white: #F5F1E7;
+  --pure-white: #FFFFFF;
+  --warm-cream: #FAF8F2;
+  --forest-green: #344B32;
+  --olive-green: #A8B58D;
+  --ink-black: #222222;
+  --ink-muted: #585852;
+  --hairline: #DED9CC;
+  --hairline-strong: #222222;
+
+  /* Expressive issue & project accents */
+  --vintage-red: #DB5147;
+  --bubblegum-pink: #DE9ABF;
+  --violet: #9D87CE;
+  --acid-green: #BDDB68;
+  --neon-grid: #72EC49;
+  --butter-yellow: #EBD78C;
+  --retro-blue: #6384B5;
+  --teal-check: #4EA89E;
+
+  /* Typography */
+  --font-display: 'Helvetica Neue', 'Arial Black', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Didot', 'Bodoni MT', 'Georgia', 'Songti SC', 'STSong', serif;
+  --font-sans: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+  --font-hand: 'Bradley Hand', 'Chalkboard SE', 'KaiTi', 'Kaiti SC', cursive;
+
+  /* Layout metrics */
+  --header-h: 60px;
+  --container-max: 1440px;
+  --gutter: clamp(16px, 2.8vw, 36px);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620">
+  <rect width="900" height="620" fill="#ece8de"/>
+  <rect x="46" y="45" width="808" height="530" rx="28" fill="#fbfaf6" stroke="#d6d0c3" stroke-width="4"/>
+  <text x="88" y="112" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#7f7e76">TOKYO TRAVEL NOTE · 01</text>
+  <text x="88" y="169" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#273f34">表参道站 A5 出口</text>
+  <path d="M112 366 C190 240 288 250 352 320 S520 430 602 306 S735 188 790 238" fill="none" stroke="#ba6f56" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="112" cy="366" r="20" fill="#ba6f56"/><circle cx="790" cy="238" r="20" fill="#314f40"/>
+  <path d="M126 366 L190 366 M730 238 L790 238" stroke="#eee4d4" stroke-width="4" stroke-dasharray="7 8"/>
+  <text x="84" y="455" font-family="Arial, sans-serif" font-size="22" fill="#6d7068">A5 → museum · a pretty walk, according to the saved note</text>
+  <text x="88" y="520" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" fill="#a09e92">MOCK SCREENSHOT · NOT LIVE NAVIGATION</text>
+</svg>
