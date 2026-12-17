@@ -28,7 +28,7 @@ export const LEFT_NAV_ITEMS: NavItem[] = [
   { label: 'NEW IN', path: '/new-in', badge: '001' },
   { label: 'SHOP ALL', path: '/shop' },
   { label: 'COLLECTIONS', path: '/collections' },
-  { label: 'LOOKBOOK', path: '/lookbook', isArchive: true },
+  { label: 'LOOKBOOK', path: '/lookbook' },
   { label: 'MY PICKS', path: '/my-picks', isArchive: true },
   { label: 'JOURNAL', path: '/journal', isArchive: true },
 ];

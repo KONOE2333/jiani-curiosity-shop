@@ -11,6 +11,8 @@ import { AboutCvPage } from './pages/AboutCvPage';
 import { NewInPage } from './pages/NewInPage';
 import { CollectionsPage } from './pages/CollectionsPage';
 import { ArchiveNoticePage } from './pages/ArchiveNoticePage';
+import { BrandPreviewPage } from './pages/BrandPreviewPage';
+import { LookbookPage } from './pages/LookbookPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -65,7 +67,7 @@ function BackToTopButton() {
 export function App() {
   return (
     <SavedProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
           <SiteHeader />
@@ -78,9 +80,10 @@ export function App() {
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
               <Route path="/about" element={<AboutCvPage />} />
               <Route path="/cv" element={<Navigate to="/about#cv" replace />} />
-              <Route path="/lookbook" element={<ArchiveNoticePage column="lookbook" />} />
+              <Route path="/lookbook" element={<LookbookPage />} />
               <Route path="/my-picks" element={<ArchiveNoticePage column="my-picks" />} />
               <Route path="/journal" element={<ArchiveNoticePage column="journal" />} />
+              <Route path="/brand-preview" element={<BrandPreviewPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>

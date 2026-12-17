@@ -42,7 +42,7 @@ export function ArchiveNoticePage({
                 marginBottom: 14,
               }}
             >
-              {meta.statusTag}
+              COMING IN NEXT ISSUE · 栏目预留
             </span>
             <h1 className="hero-headline" style={{ color: '#222222', fontSize: 'clamp(36px, 5vw, 60px)' }}>
               {meta.navTitle}
@@ -63,12 +63,12 @@ export function ArchiveNoticePage({
                 alt="生活档案概念预览图"
                 style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }}
               />
-              <div style={{ padding: 12, borderTop: '1px solid #222', fontSize: 12 }}>
+              <div style={{ padding: 12, borderTop: '1px solid #222', fontSize: 12.5 }}>
                 <strong className="mono" style={{ fontSize: 10, color: '#344B32' }}>
-                  HONEST ARCHIVE POLICY · 真实性约定
+                  EDITORIAL NOTE
                 </strong>
                 <div style={{ marginTop: 4 }}>
-                  本栏目为 P1 信息架构预留页（非空白页或 404）。待后续直接追加个人摄影、选品与文章条目后即可展示真实生活档案。
+                  真实摄影与私人收藏仍在整理筛选中，本栏目不以虚构日记或概念图片充数，敬请期待后续更新。
                 </div>
               </div>
             </div>
@@ -88,7 +88,7 @@ export function ArchiveNoticePage({
           <div style={{ border: '1.5px solid #222', background: '#FFFFFF', padding: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <span className="mono" style={{ fontSize: 11, fontWeight: 700, color: '#344B32' }}>
-                PLANNED CONTENT SLOTS
+                CURATION PLAN
               </span>
               <CuriositySeal size={52} />
             </div>
@@ -108,29 +108,28 @@ export function ArchiveNoticePage({
             </div>
           </div>
 
-          <div style={{ border: '1.5px solid #222', background: '#222222', color: '#F5F1E7', padding: 24 }}>
-            <div className="mono" style={{ fontSize: 11, color: '#BDDB68', marginBottom: 10 }}>
-              EXTENSIBLE DATA MODEL (NO CMS REQUIRED)
+          <div
+            style={{
+              border: '1.5px solid #222',
+              background: '#FAF8F2',
+              padding: 24,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: 16,
+            }}
+          >
+            <div>
+              <div className="mono" style={{ fontSize: 11, fontWeight: 700, color: '#344B32', marginBottom: 10 }}>
+                NEXT ISSUE · LIFE IN BETA
+              </div>
+              <h3 style={{ margin: '0 0 10px', fontSize: 22 }}>收集我喜欢的，创造我想要的。</h3>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: '#444' }}>
+                这一格将留给正在发生的真实生活：某次步行观察到的小店招牌、一张值得反复翻看的胶片底片、或是从日常生活里长出来的新奇思妙想。
+              </p>
             </div>
-            <p style={{ margin: '0 0 12px', fontSize: 13.5, color: 'rgba(245,241,231,0.84)' }}>
-              按长期可维护静态数据方案设计，后续只需向独立内容数据文件追加数组条目与图片即可上线新内容，无需修改页面布局：
-            </p>
-            <pre
-              className="mono"
-              style={{
-                margin: '0 0 14px',
-                padding: 14,
-                background: '#141412',
-                border: '1px solid #444',
-                fontSize: 11.5,
-                overflowX: 'auto',
-                color: '#BDDB68',
-              }}
-            >
-              {meta.schemaExample}
-            </pre>
-            <div style={{ background: '#F5F1E7', color: '#222', padding: '6px 10px', display: 'inline-block' }}>
-              <BarcodeDecoration code={`PREP-${meta.slug.toUpperCase()}`} />
+            <div style={{ background: '#FFFFFF', padding: '8px 12px', border: '1px solid #222', alignSelf: 'flex-start' }}>
+              <BarcodeDecoration code={`ISSUE-NEXT-${meta.slug.toUpperCase()}`} />
             </div>
           </div>
         </div>

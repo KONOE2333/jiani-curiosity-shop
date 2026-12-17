@@ -1,22 +1,29 @@
-import skyCorridorImg from '../assets/real/sky-balance/corridor-3d.jpg';
+import skyLiveOverviewImg from '../assets/real/sky-balance/live-overview.jpg';
+import skyLiveCapacityImg from '../assets/real/sky-balance/live-capacity.jpg';
+import skyLiveRiskImg from '../assets/real/sky-balance/live-risk.jpg';
+import skyLiveComprehensiveImg from '../assets/real/sky-balance/live-comprehensive.jpg';
 import skyVoxelImg from '../assets/real/sky-balance/voxel-diagram.jpg';
-import skyCapacityImg from '../assets/real/sky-balance/capacity-ui.jpg';
-import skyRiskImg from '../assets/real/sky-balance/risk-ui.jpg';
 import skyProfileImg from '../assets/real/sky-balance/profile-chart.jpg';
 
 import tmwConceptImg from '../assets/generated/travel-my-way-concept.jpg';
 import tmwMapMarkImg from '../assets/real/travel-my-way/travel-map-mark.png';
+import tmwWebTripsImg from '../assets/real/travel-my-way/web-trips.jpg';
+import tmwWebPlacesImg from '../assets/real/travel-my-way/web-places.jpg';
+import tmwWebPlanImg from '../assets/real/travel-my-way/web-plan.jpg';
 import tmwNezuSvg from '../assets/real/travel-my-way/nezu-museum.svg';
 import tmwFuglenSvg from '../assets/real/travel-my-way/fuglen.svg';
 
-import xlWallImg from '../assets/real/xianglin-station/02-wall.jpg';
+import xlLiveHomeImg from '../assets/real/xianglin-station/live-home.jpg';
+import xlLiveTimelineImg from '../assets/real/xianglin-station/live-timeline.jpg';
+import xlLiveStagesImg from '../assets/real/xianglin-station/live-stages.jpg';
+import xlLiveWallImg from '../assets/real/xianglin-station/live-wall.jpg';
 import xlReviewImg from '../assets/real/xianglin-station/03-review.jpg';
 import xlCabinDayImg from '../assets/real/xianglin-station/04-cabin-day.jpg';
-import xlCabinNightImg from '../assets/real/xianglin-station/05-cabin-night.jpg';
 
-import ljCoverImg from '../assets/real/luojia-walk/01-cover.jpg';
-import ljMountainImg from '../assets/real/luojia-walk/02-mountain.jpg';
-import ljCompareImg from '../assets/real/luojia-walk/03-comparison.jpg';
+import ljPdfCoverImg from '../assets/real/luojia-walk/pdf-p1-cover.jpg';
+import ljPdfPaperImg from '../assets/real/luojia-walk/pdf-p2-paper-campus.jpg';
+import ljPdfTerrainImg from '../assets/real/luojia-walk/pdf-p3-terrain-studies.jpg';
+import ljPdfPostcardImg from '../assets/real/luojia-walk/pdf-p4-postcard.jpg';
 import ljVisitorImg from '../assets/real/luojia-walk/04-visitor.jpg';
 import ljGeoImg from '../assets/real/luojia-walk/05-geography.jpg';
 
@@ -58,6 +65,15 @@ export interface BenchmarkRow {
   note: string;
 }
 
+export interface ProjectActionLink {
+  label: string;
+  href: string;
+  external?: boolean;
+  downloadName?: string;
+  hint?: string;
+  variant?: 'primary' | 'dark';
+}
+
 export interface ProjectItem {
   slug: string;
   code: string;
@@ -81,11 +97,13 @@ export interface ProjectItem {
   };
   provenanceSummary: {
     badge: string;
+    shortCaption: string;
     isReal: boolean;
     note: string;
   };
   coverImage?: string;
   hoverImage?: string;
+  actions?: ProjectActionLink[];
   featuredDetailDepth: 'flagship' | 'standard';
   metrics: ProjectMetric[];
   benchmarks?: {
@@ -121,8 +139,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'COMPETITION PROJECT',
     statusDetail: '第十二届中国研究生智慧城市技术与创意设计大赛全国总决赛晋级（决赛待举行）',
-    categories: ['DIGITAL PRODUCTS', 'CREATIVE DESIGN'],
-    primaryCategoryLabel: '复杂业务产品 / B端 / 地理科技',
+    categories: ['DIGITAL PRODUCTS'],
+    primaryCategoryLabel: '城市低空三维协同决策系统',
     oneLiner: '让城市低空空间可计算、飞行风险可量化、航路方案可比较的三维协同决策系统。',
     role: '独立主导需求梳理、系统架构、交互设计与 AI 辅助工程实现',
     coreFeatures: [
@@ -141,16 +159,26 @@ export const PROJECTS: ProjectItem[] = [
       tagInk: '#142622',
     },
     provenanceSummary: {
-      badge: 'REAL SYSTEM DECK UI',
+      badge: 'LIVE SYSTEM UI + V6 DECK',
+      shortCaption: '本地实机系统截屏',
       isReal: true,
-      note: '展示画面均来自参赛答辩文档 V6 中确认可公开的武汉东湖至光谷示范案例系统实机截图与原理图解；不含未授权合作方材料及敏感数据。',
+      note: '展示画面采自本地实际启动运行的《空域智衡》前后端系统实屏截图（含卫星影像底图、体素热力渲染与 CRITIC 多维评估雷达），辅以第六版完整稿答辩原理图解；不含未授权合作方材料或敏感数据。',
     },
-    coverImage: skyVoxelImg,
-    hoverImage: skyCorridorImg,
+    coverImage: skyLiveComprehensiveImg,
+    hoverImage: skyLiveOverviewImg,
+    actions: [
+      {
+        label: '下载决赛答辩完整 PPT (V6 · 42MB) ⬇',
+        href: 'downloads/空域智衡_全国总决赛答辩_V6.pptx',
+        downloadName: '空域智衡_全国总决赛答辩_V6.pptx',
+        hint: '第六版全国总决赛答辩完整 PPT 原件（.pptx）',
+        variant: 'dark',
+      },
+    ],
     featuredDetailDepth: 'flagship',
     metrics: [
-      { label: '示范区体素规模', value: '24.86 万', note: '31,078 水平格 × 8 高度层（约 19.42 km²）' },
-      { label: '区域坠落模拟', value: '122,800 次', note: '1,228 个评估格各仿真 100 次' },
+      { label: '三维网格规模', value: '268,754', note: '248,624 可航空域体素 + 20,130 障碍阻断（L1–L8 高度层）' },
+      { label: '区域坠落模拟', value: '122,800 次', note: '1,228 个评估格各仿真 100 次（CRITIC 含 26 项指标 / 4 维度）' },
       { label: '仿真风险降幅', value: '-84.5%', note: '东湖南岸特定仿真对比案例（非真实事故率）' },
       { label: '业务模块闭环', value: '5 大模块', note: '总览 / 容量 / 风险 / 航路 / 多维评估' },
     ],
@@ -194,54 +222,62 @@ export const PROJECTS: ProjectItem[] = [
       theResult: {
         title: '参赛进展与可核验示范结果',
         bullets: [
-          '已完整落地 5 个核心业务模块，覆盖武汉东湖至光谷约 19.42 km² 示范区共 248,624 个空域体素。',
+          '已完整落地 5 个核心业务模块，本地系统实时载入 268,754 个网格体素（其中 248,624 个为可航空域体素，20,130 个为障碍阻断），支持 CRITIC 法 26 项指标 / 4 个维度综合安全评分与雷达图分析。',
           '风险计算示范完成 122,800 次坠落仿真；东湖南岸航路走廊搜索覆盖 1,183 格（118,300 次有效模拟、8,038 条候选航段）。',
           '作品已晋级第十二届中国研究生智慧城市技术与创意设计大赛全国总决赛（定向赛道：低空经济与空天科技，决赛待举行）。',
         ],
         honestyDisclaimer:
-          '披露说明：84.5% 降幅来源于特定模型参数下的仿真对比算例，不代表真实民航或商用无人机飞行事故率下降；页面仅展示已确认可公开的参赛答辩实机画面，未公开合作项目内部源码或受限数据。',
+          '事实边界：84.5% 降幅来源于特定模型参数下的仿真对比算例，不代表真实民航或商用无人机飞行事故率下降；页面仅展示已确认可公开的系统实机画面与参赛答辩图解，未公开合作项目内部源码或受限数据。',
       },
     },
     gallery: [
       {
+        id: 'sb-live-comprehensive',
+        src: skyLiveComprehensiveImg,
+        alt: '空域智衡多维评估实机界面',
+        caption: '图 01｜多维评估实机界面：卫星影像底图、CRITIC 26 项指标 / 4 维度权重计算、综合安全评分 65 与四维风险雷达',
+        provenance: 'real',
+        provenanceLabel: '实机系统截图',
+      },
+      {
+        id: 'sb-live-overview',
+        src: skyLiveOverviewImg,
+        alt: '空域智衡总览模块',
+        caption: '图 02｜空域总览模块实机截图：268,754 总网格（248,624 空域 / 20,130 障碍）与 L1–L8 高度层分级切换',
+        provenance: 'real',
+        provenanceLabel: '实机系统截图',
+      },
+      {
+        id: 'sb-live-capacity',
+        src: skyLiveCapacityImg,
+        alt: '空域智衡容量评估模块',
+        caption: '图 03｜容量评估模块实机截图：L1–L8 分层静态/动态容量计算与空间可用性着色',
+        provenance: 'real',
+        provenanceLabel: '实机系统截图',
+      },
+      {
+        id: 'sb-live-risk',
+        src: skyLiveRiskImg,
+        alt: '空域智衡风险计算热点分析',
+        caption: '图 04｜风险计算模块实机截图：坠落动能/人口暴露评估热点渲染与高风险因子分解',
+        provenance: 'real',
+        provenanceLabel: '实机系统截图',
+      },
+      {
         id: 'sb-voxel',
         src: skyVoxelImg,
         alt: '空域智衡三维体素分层示意图',
-        caption: '图 01｜地形、人口热力、城市建筑与 8 层分层空域体素耦合原理图（答辩公开图解）',
+        caption: '图 05｜第六版答辩原理图：地形、人口热力、城市建筑与 8 层分层空域体素耦合框架',
         provenance: 'real',
         provenanceLabel: '公开参赛图解',
-      },
-      {
-        id: 'sb-corridor',
-        src: skyCorridorImg,
-        alt: '东湖南岸三维航路走廊实机画面',
-        caption: '图 02｜武汉东湖南岸低空走廊与 5 模块三维协同系统实机界面',
-        provenance: 'real',
-        provenanceLabel: '系统实机截图',
-      },
-      {
-        id: 'sb-capacity',
-        src: skyCapacityImg,
-        alt: '空域智衡容量评估模块',
-        caption: '图 03｜容量评估模块：L1–L8 高度层矩阵切换与分层柱状分布直方图',
-        provenance: 'real',
-        provenanceLabel: '系统实机截图',
-      },
-      {
-        id: 'sb-risk',
-        src: skyRiskImg,
-        alt: '空域智衡风险计算热点分析',
-        caption: '图 04｜风险计算模块：1,228 格三维热力体素、Top-5 热点筛选与单格归因浮窗',
-        provenance: 'real',
-        provenanceLabel: '系统实机截图',
       },
       {
         id: 'sb-profile',
         src: skyProfileImg,
         alt: '航路优化剖面对比与风险降幅分析',
-        caption: '图 05｜路径规划剖面分析：初始航路 vs 优化航路沿程风险及高度剖面联动',
+        caption: '图 06｜路径规划剖面分析：初始航路 vs 优化航路沿程风险及高度剖面联动',
         provenance: 'real',
-        provenanceLabel: '系统实机截图',
+        provenanceLabel: '公开参赛图解',
       },
     ],
   },
@@ -253,8 +289,8 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'PROTOTYPE',
     statusDetail: 'Phase C1.5 MVP 核心闭环已通过 Redmi 真机验收，尚未正式上架',
-    categories: ['DIGITAL PRODUCTS', 'AI EXPERIENCES', 'CREATIVE DESIGN'],
-    primaryCategoryLabel: 'C端旅行规划 App / AI 辅助决策',
+    categories: ['DIGITAL PRODUCTS', 'AI EXPERIENCES'],
+    primaryCategoryLabel: '旅行灵感手帐与多日规划 App',
     oneLiner: '把小红书里刷到的零散旅行灵感，温和而确定地整理成可执行的每日行程。',
     role: '独立产品定义、信息架构、AI 模型评测、多 Agent 护栏制定与真机验收负责人',
     coreFeatures: [
@@ -273,12 +309,13 @@ export const PROJECTS: ProjectItem[] = [
       tagInk: '#F5F1E7',
     },
     provenanceSummary: {
-      badge: 'CONCEPT ZINE + REAL ICON',
-      isReal: false,
-      note: '使用真实手绘地图图标与早期 Web SVG 插画，搭配日本旅行手帐风概念主视觉；Redmi 真机界面截图待从设备导出补充。',
+      badge: 'WEB UI + REAL ICON',
+      shortCaption: 'Web 原型实屏截图 + 概念手帐',
+      isReal: true,
+      note: '展示早期 Web 交互原型（TRAVEL PLANNER · Trips / Places / Plan）实屏截图与 Phase C1 手绘地图图标，搭配概念手帐主视觉；Phase C1.5 Redmi Android 16 真机 UI 截屏待从手机导出补入。',
     },
     coverImage: tmwConceptImg,
-    hoverImage: tmwMapMarkImg,
+    hoverImage: tmwWebPlacesImg,
     featuredDetailDepth: 'flagship',
     metrics: [
       { label: '移动端路由', value: '20 页', note: 'React Native + Expo + 9 次 SQLite 迁移' },
@@ -344,15 +381,39 @@ export const PROJECTS: ProjectItem[] = [
           'Phase C2（离线字体包与独立 Release APK 打包）及 iOS Share Extension 真机联调已规划待续。',
         ],
         honestyDisclaimer:
-          '披露说明：本作品为已通过 Android 真机核心闭环验收的个人产品原型，尚未上架应用商店，无虚构线上日活或商业用户量；由于仓库未保存真机界面截图，本页主视觉采用概念手帐平铺与真实手绘地图图标组合展示，真机界面截图槽位已如实标注待补充。',
+          '事实边界：本作品为已通过 Android 真机核心闭环验收的个人产品原型，尚未上架应用商店，无虚构线上日活或商业用户量；画册前 3 张为 RedBook-YJN 早期 Web 原型真实运行截图，Phase C1.5 Redmi 真机端页面截屏待后续从设备导出补入。',
       },
     },
     gallery: [
       {
+        id: 'tmw-web-places',
+        src: tmwWebPlacesImg,
+        alt: 'Travel My Way 早期 Web 原型 Places 卡片界面',
+        caption: '图 01｜早期 Web 原型实屏：Places I want to go（根津美术馆 Closed Monday 提示、Fuglen Tokyo、AOYAMA 地点流）',
+        provenance: 'real',
+        provenanceLabel: '原型实机截图',
+      },
+      {
+        id: 'tmw-web-trips',
+        src: tmwWebTripsImg,
+        alt: 'Travel My Way 早期 Web 原型 Trips 总览界面',
+        caption: '图 02｜早期 Web 原型实屏：Trips 多行程卡片总览（Tokyo 2027 / Kyoto Autumn / Seoul Weekend）',
+        provenance: 'real',
+        provenanceLabel: '原型实机截图',
+      },
+      {
+        id: 'tmw-web-plan',
+        src: tmwWebPlanImg,
+        alt: 'Travel My Way 早期 Web 原型 Plan 空间片区建议界面',
+        caption: '图 03｜早期 Web 原型实屏：Plan 页 Suggested Areas 地理聚类建议（Aoyama/Omotesando · Ginza · Tsukiji）',
+        provenance: 'real',
+        provenanceLabel: '原型实机截图',
+      },
+      {
         id: 'tmw-concept',
         src: tmwConceptImg,
         alt: 'Travel My Way 日本旅行杂志风概念主视觉',
-        caption: '图 01｜概念视觉：日系手帐纸本、城市折叠地图与咖啡桌面隐喻（概念生成图，非真机截图）',
+        caption: '图 04｜概念视觉：日系手帐纸本与城市折叠地图桌面隐喻（概念生成图）',
         provenance: 'concept',
         provenanceLabel: '概念主视觉',
       },
@@ -360,7 +421,7 @@ export const PROJECTS: ProjectItem[] = [
         id: 'tmw-mark',
         src: tmwMapMarkImg,
         alt: 'Travel My Way 真实应用手绘地图图标',
-        caption: '图 02｜真实应用资产：Phase C1 接入移动端的鼠尾草绿手绘折叠地图标记（travel-map-mark.png）',
+        caption: '图 05｜真实应用资产：Phase C1 接入移动端的鼠尾草绿手绘折叠地图标记（travel-map-mark.png）',
         provenance: 'real',
         provenanceLabel: '真实应用图标',
       },
@@ -368,7 +429,7 @@ export const PROJECTS: ProjectItem[] = [
         id: 'tmw-nezu',
         src: tmwNezuSvg,
         alt: 'Travel My Way Web 原型插画 Nezu Museum',
-        caption: '图 03｜真实仓库插画：早期 Tokyo 2027 Web 原型地点卡片矢量插图（nezu-museum.svg）',
+        caption: '图 06｜真实仓库插画：Tokyo 2027 原型地点卡片矢量插图（nezu-museum.svg）',
         provenance: 'real',
         provenanceLabel: '原型真实矢量图',
       },
@@ -376,7 +437,7 @@ export const PROJECTS: ProjectItem[] = [
         id: 'tmw-fuglen',
         src: tmwFuglenSvg,
         alt: 'Travel My Way Web 原型插画 Fuglen',
-        caption: '图 04｜真实仓库插画：早期 Tokyo 2027 Web 原型咖啡馆地点卡片（fuglen.svg）',
+        caption: '图 07｜真实仓库插画：Tokyo 2027 原型咖啡馆地点卡片（fuglen.svg）',
         provenance: 'real',
         provenanceLabel: '原型真实矢量图',
       },
@@ -389,38 +450,48 @@ export const PROJECTS: ProjectItem[] = [
     subtitleEn: 'FAN MEMORY ARCHIVE & UGC COMMUNITY WEBSITE',
     year: '2026',
     status: 'LIVE',
-    statusDetail: '曾部署 GitHub Pages，V2 重构版 8 页完成；个人阶段记录获 200 余条用户留言（统计口径待进一步核对）',
-    categories: ['DIGITAL PRODUCTS', 'CREATIVE DESIGN', 'BRAND & CAMPAIGN'],
-    primaryCategoryLabel: '垂直兴趣社区 / UGC 互动网站',
-    oneLiner: '去掉商业后台感的「私人纪念册」同好共创档案与 3D 温暖木屋空间实验。',
-    role: '产品策划、内容合规编辑、信息架构改版与安全审计重构主导者',
+    statusDetail: '已正式部署上线 GitHub Pages（konoe2333.github.io/XiangLin6799/）；累计记录 11 年时间节点与 200+ 条同好互动留言',
+    categories: ['DIGITAL PRODUCTS', 'CREATIVE DESIGN'],
+    primaryCategoryLabel: '垂直兴趣社区与记忆档案',
+    oneLiner: '星光粒子入口、11 年记忆时间轴与双 Tab 粉丝留言墙，做一间温和克制的「私人纪念册」小站。',
+    role: '产品策划、视觉重塑、内容合规编辑与安全审计重构主导者',
     coreFeatures: [
-      '8 页响应式档案（68 条时间线 / 44 张图库 / 6 舞台 / 8 年生日）',
-      '1.4s 长按蓄力 3D 记忆球 & 2D 灯箱双浏览模式',
-      'Messages（情感留言）与 Ideas（建议反馈）双 Tab 运营分流',
+      'Dreamcore 星光粒子门面与相遇 11 年 / 2,741 天实时计时',
+      '2015–2026 年分年记忆时间轴、图库与舞台高光归档',
+      '入站同好问答验证 + Messages / Ideas 双 Tab 留言运营分流',
       '去中心化隐藏式站长 RBAC 审核流（Supabase Auth JWT）',
-      'Three.js 3D 温暖木屋探索分支（7 处生活锚点 + 昼夜照明）',
+      'Three.js 3D 温暖木屋空间分支探索原型（7 处生活锚点）',
     ],
     posterTheme: {
       mode: 'dreamcore',
-      bg: '#12192A',
+      bg: '#0E1422',
       ink: '#EAF3FF',
       accent: '#7FD8FF',
       tagBg: '#DE9ABF',
       tagInk: '#12192A',
     },
     provenanceSummary: {
-      badge: 'REAL E2E + 3D CABIN',
+      badge: 'LIVE GITHUB PAGES + 3D LAB',
+      shortCaption: '线上实机界面截屏',
       isReal: true,
-      note: '展示双 Tab 留言墙、RBAC 站长审核页及 3D 温暖木屋日/夜间真实运行截图；定位为非商业粉丝共创实验项目，已剥离任何令牌及用户隐私信息。',
+      note: '展示画面采自实时上线的翔霖小站（konoe2333.github.io/XiangLin6799/）首页、时间轴、舞台与双 Tab 留言墙实机截图，并保留 3D 木屋分支原型；不公开后台凭据及敏感数据。',
     },
-    coverImage: xlCabinDayImg,
-    hoverImage: xlWallImg,
+    coverImage: xlLiveHomeImg,
+    hoverImage: xlLiveStagesImg,
+    actions: [
+      {
+        label: '打开线上站点 (GitHub Pages) ↗',
+        href: 'https://konoe2333.github.io/XiangLin6799/',
+        external: true,
+        hint: '直接访问翔霖小站公网线上版本（含同好问答门禁与实时留言墙）',
+        variant: 'dark',
+      },
+    ],
     featuredDetailDepth: 'standard',
     metrics: [
-      { label: '版本演进', value: '89 次提交', note: 'V1 (44 commits) → V2 重构 (45 commits)' },
-      { label: '社区档案规模', value: '8 页 / 68 条', note: '含 44 张图库 WebP 缩略图与 8 年生日档' },
-      { label: 'E2E 自动化', value: '16 / 16 PASS', note: '1280px & 390px 双视口 0 报错 0 溢出' },
+      { label: '线上累计时光', value: '11年 / 2,741天', note: '首页粒子字「时间会记得 瞬间即是永恒」实时计时' },
+      { label: '记忆档案维度', value: '2015–2026', note: '首页 / 时间轴 / 图库 / 舞台 / 生日 / 双 Tab 留言墙' },
+      { label: '版本与校验', value: '89 次提交', note: 'V1 → V2 重构，双端 Playwright 16/16 自动化验收' },
       { label: '空间实验分支', value: '3 套原型', note: '3D 温暖木屋 / 3D 卧室 / 2.2 万手势粒子' },
     ],
     sections: {
@@ -458,41 +529,57 @@ export const PROJECTS: ProjectItem[] = [
           '个人阶段运行记录曾累计收到 200 余条用户留言（正式对外口径待与云端 Supabase 后台记录再次对齐）。',
         ],
         honestyDisclaimer:
-          '披露说明：本项目为非商业粉丝共创个人项目；页面内不展示任何真实用户留言隐私、管理员邮箱或旧仓库访问凭据。',
+          '事实边界：本项目为非商业粉丝共创个人项目，3D 温暖木屋属于空间化探索原型；页面内不展示任何真实用户留言隐私、管理员邮箱或旧仓库访问凭据。',
       },
     },
     gallery: [
       {
+        id: 'xl-live-home',
+        src: xlLiveHomeImg,
+        alt: '翔霖小站线上首页星光粒子画面',
+        caption: '图 01｜线上首页实拍：Dreamcore 星光粒子字「时间会记得 瞬间即是永恒」与相遇 11 年 / 重逢 2,741 天计时',
+        provenance: 'real',
+        provenanceLabel: '线上实机截图',
+      },
+      {
+        id: 'xl-live-timeline',
+        src: xlLiveTimelineImg,
+        alt: '翔霖小站 2015-2026 记忆时间轴',
+        caption: '图 02｜记忆时间轴页实拍：支持 2015–2026 年份快速筛选与分段时光梳理',
+        provenance: 'real',
+        provenanceLabel: '线上实机截图',
+      },
+      {
+        id: 'xl-live-stages',
+        src: xlLiveStagesImg,
+        alt: '翔霖小站舞台高光页',
+        caption: '图 03｜舞台高光页实拍：视频舞台索引与跨页面持续音频播放器交互',
+        provenance: 'real',
+        provenanceLabel: '线上实机截图',
+      },
+      {
+        id: 'xl-live-wall',
+        src: xlLiveWallImg,
+        alt: '翔霖小站双 Tab 粉丝留言墙',
+        caption: '图 04｜粉丝留言墙页实拍：Messages 与 Ideas 双 Tab 运营分流与便签视觉呈现',
+        provenance: 'real',
+        provenanceLabel: '线上实机截图',
+      },
+      {
         id: 'xl-cabin-day',
         src: xlCabinDayImg,
-        alt: '3D 温暖木屋日间探索版',
-        caption: '图 01｜comfort-space 3D 温暖木屋（日间模式）：将 7 大纪念板块转译为房间内可交互生活锚点',
+        alt: '3D 温暖木屋实验分支日间版',
+        caption: '图 05｜comfort-space 3D 温暖木屋实验分支：把时间线、图库、音乐与留言板放进三维木屋锚点',
         provenance: 'real',
-        provenanceLabel: '3D 原型实拍截图',
-      },
-      {
-        id: 'xl-cabin-night',
-        src: xlCabinNightImg,
-        alt: '3D 温暖木屋夜间模式',
-        caption: '图 02｜comfort-space 夜间氛围模式：暖光吊灯、日历与软木板细节',
-        provenance: 'real',
-        provenanceLabel: '3D 原型实拍截图',
-      },
-      {
-        id: 'xl-wall',
-        src: xlWallImg,
-        alt: '双 Tab 粉丝留言与建议墙',
-        caption: '图 03｜Wall 页 Messages / Ideas 双 Tab 运营分流界面（E2E 测试空态，零用户隐私暴露）',
-        provenance: 'real',
-        provenanceLabel: 'E2E 实机截图',
+        provenanceLabel: '3D 实验原型',
       },
       {
         id: 'xl-review',
         src: xlReviewImg,
         alt: '隐藏式站长 RBAC 审核页',
-        caption: '图 04｜Review 站长审核页：升级为 Supabase Auth 邮箱 JWT + RBAC 鉴权入口',
+        caption: '图 06｜Review 站长审核页：升级为 Supabase Auth 邮箱 JWT + RBAC 鉴权入口',
         provenance: 'real',
-        provenanceLabel: 'E2E 实机截图',
+        provenanceLabel: '后台审核架构',
       },
     ],
   },
@@ -503,17 +590,17 @@ export const PROJECTS: ProjectItem[] = [
     subtitleEn: 'LUOJIA WALK · GEOGRAPHIC CAMPUS NARRATIVE',
     year: '2026',
     status: 'COMPETITION PROJECT',
-    statusDetail: 'Buddy 比赛「我的校园」主题 V3.2 定稿交付（1695 KiB 离线单文件）',
-    categories: ['DIGITAL PRODUCTS', 'CREATIVE DESIGN', 'BRAND & CAMPAIGN'],
-    primaryCategoryLabel: '地理文化 / 空间交互 / 创意网页',
-    oneLiner: '“一座山，如何长成一所大学？”——普通游客与地理观察者双重视角的武大等高线图鉴。',
-    role: '创意选题定义、实景摄影提供、双重视角文案与 6 轮减法迭代负责人',
+    statusDetail: 'Buddy 比赛「我的校园」主题最新定稿（附 4 页纸雕地理作品介绍与离线单文件HTML，支持 2160×1500 PNG 明信片导出）',
+    categories: ['DIGITAL PRODUCTS', 'CREATIVE DESIGN'],
+    primaryCategoryLabel: '地理双视角校园交互漫游网页',
+    oneLiner: '“一座山，如何长成一所大学？”——从纸雕等高线到四项山地实验室，把樱顶与东湖写进可带走的明信片。',
+    role: '创意选题定义、实景摄影、双视角空间叙事与多轮减法重构负责人',
     coreFeatures: [
-      '序章实景摄影 + 建筑轮廓线 2.5D 视差入口',
-      '0 三角面片、7 层平滑纸雕等高线可旋转伪 3D 山体',
-      '7 处武大地标「普通游客 vs 地理观察者」双重视角切换',
-      '「零幻觉」防伪科学标注（概念关系，非测量）',
-      '可保存感想并支持打印排版的《我的珞珈游记》',
+      'Paper Campus：7 层纸雕等高线山体旋转探索武大七景，樱花大道「树冠疏朗 vs 树冠合拢」切换',
+      'Terrain Studies 四项山地实验室（01 剖开山体 / 02 选址建馆 / 03 造樱顶 / 04 借山入景）',
+      '春樱到冬夜四季与昼夜时钟切换 + 首页 60 秒可暂停巡游',
+      '「零幻觉」模型约束披露（坡度、楼层与视线为概念推演，非实测高程）',
+      '游记打印为 PDF，Canvas 合成导出 2160 × 1500 像素纪念明信片 PNG',
     ],
     posterTheme: {
       mode: 'botanical',
@@ -524,96 +611,119 @@ export const PROJECTS: ProjectItem[] = [
       tagInk: '#F5F1E7',
     },
     provenanceSummary: {
-      badge: '100% REAL SCREENSHOTS',
+      badge: 'LATEST EDITION · DEC 2026',
+      shortCaption: '新版作品介绍与实机页面',
       isReal: true,
-      note: '全部 5 张展示图均来自 P3 / P3.2 自动化验收真实渲染截图，序章及行政楼照片为创作者本人原创实景摄影。',
+      note: '主视觉与画册采自创作者最新定稿《珞珈漫游指南·作品介绍.pdf》（4 页完整版）及真实验收截图，包含「Paper Campus」「Terrain Studies 四项实验」与「2160×1500 PNG 明信片导出」。',
     },
-    coverImage: ljCoverImg,
-    hoverImage: ljMountainImg,
+    coverImage: ljPdfCoverImg,
+    hoverImage: ljPdfPaperImg,
+    actions: [
+      {
+        label: '在线体验可交互网页 (HTML Demo) ↗',
+        href: 'demos/luojia-walk.html',
+        external: true,
+        hint: '直接在新标签页体验完整可交互山体、Terrain Studies 四项实验室与明信片生成',
+        variant: 'dark',
+      },
+      {
+        label: '下载单文件离线网页 (.html) ⬇',
+        href: 'demos/luojia-walk.html',
+        downloadName: '珞珈漫游指南.html',
+      },
+    ],
     featuredDetailDepth: 'standard',
     metrics: [
-      { label: '敏捷迭代', value: '4 天 6 轮', note: 'P0 → P3.2 收敛为 3 幕核心叙事' },
-      { label: '离线单文件', value: '1695 KiB', note: '0 外部网络请求，file:// 双击即开' },
-      { label: '自动化验收', value: '34 PASS', note: '0 FAIL / 4 NOT TESTED（诚实标未测项）' },
-      { label: '地标视角库', value: '7 地标 × 2', note: '14 篇双重视角深度阅读' },
+      { label: '核心体验板块', value: '山体 + 四实验', note: 'Paper Campus 七景山体 + Terrain Studies 四项地理实验' },
+      { label: '单文件轻量化', value: 'SVG + Canvas', note: '纯 SVG 投影剖面 + Canvas 导出 2160×1500 明信片' },
+      { label: '时间维度', value: '四季 + 60s 巡游', note: '春樱到冬夜时钟拨动与可暂停漫游引导' },
+      { label: '双重视角卡片', value: '游客 × 地理', note: '7 处武大地标「看风景」与「读地形」双轨切换' },
     ],
     sections: {
       theIdea: {
-        title: '用一双自然地理学的眼睛，重新看懂珞珈山上的绿瓦老楼',
+        title: '用自然地理学的空间眼光，读懂为什么行政楼和老斋舍像是“从山里长出来的”',
         paragraphs: [
-          '大多数校园攻略只是一串拍照打卡点清单。作为武大自然地理学研究生，我每天走在山坡和老建筑之间，想用普通人也能秒懂的视觉语言解释“为什么行政楼看上去像是从山坡里长出来的”。',
+          '大多数校园攻略只是一串拍照点清单。站在老图书馆前，脚下是平坦的樱顶；沿台阶走到坡下回头，才发现那片广场正是老斋舍的屋顶。《珞珈漫游指南》希望用人人能亲手拖动的山体与剖面，让校园建筑与地形咬合的秘密一眼被看懂。',
         ],
       },
       theProduct: {
-        title: '三幕空间叙事与双重视角图鉴卡',
+        title: 'Paper Campus × Terrain Studies × A Postcard Home',
         paragraphs: [
-          '全站由“序章实景长卷 → 7 层纸雕等高线可旋转山体舞台 → 《我的珞珈游记》纪念页”三幕组成。点开任意地标，可以一键切换「普通游客视角」与「地理观察者视角」，阅读观察提示并保存个人感想。',
+          '最新版本围绕三大篇章展开：先通过可旋转的 7 层纸雕等高线山体认识武大七景与「樱花大道树冠疏朗 vs 合拢」；再进入四项交互山地实验室（01 剖开山体 / 02 选址建馆 / 03 造樱顶 / 04 借山入景）亲手验证坡面与视线；最后在「珞珈邮局」记录感想、印盖行迹印章并导出 2160×1500 PNG 明信片。',
         ],
       },
       myRole: {
-        title: '专业迁移、版本减法与“零幻觉”纪律',
+        title: '专业洞察转译、多轮减法重构与“零幻觉”科学克制',
         bullets: [
-          '结构减法：在 P3 果断把冗长的 6 板块平铺列表砍成 3 幕，在 P3.2 推翻生硬的 371 个三角面低多边形山体，重构为 7 层平滑闭合的纸雕等高线山体。',
-          '零幻觉内容审核：删除 6 处没有实测数据支撑的拟科学表达，并在剖面示意图上显式标注“概念关系，非测量”；缺图节点使用原创线稿示意而非 AI 伪造校园照。',
-          '引入独立 Reviewer 与视觉走查，一次性修复 5 项 DOM 断言测不出的标签遮挡与层级劫持缺陷。',
+          '体验重构：舍弃尖锐硬朗的早期低多边形三角面方案，统一收束为温润的 7 层纸雕等高线语言与交互山地实验室。',
+          '“零幻觉”内容边界：删除未获实测验证的伪测量数据，在作品页显著注明“四项实验用于解释空间关系，坡度、楼层变化与视线均为概念推演，未采用实测高程”。',
+          '轻量化工程交付：用原生 SVG 绘制山体与地标，JavaScript 计算旋转投影与剖面交点，单 HTML 文件即可离线打开并支持 PDF 打印 / Canvas 明信片导出。',
         ],
       },
       behindTheScenes: {
-        title: '为什么 371 个三角面会被推翻重做？',
+        title: '为什么在最新的 4 页介绍册里新增 Terrain Studies 四项地理实验？',
         paragraphs: [
-          '低多边形三角面虽然常被当作“酷炫 3D”，但视觉走查对比后发现尖锐棱角和随机色差会打断温润的校园书卷气质，甚至还被独立 Reviewer 抓出“文档宣称与实际面片数不一致”。改成 Catmull-Rom 平滑纸雕等高线后，既贴合地理学语境，又让 7 处地标一目了然。',
+          '光看“风景好看”不足以传达自然地理视角。增加「01 剖开山体」「02 选址建馆」「03 造樱顶」「04 借山入景」后，访问者只需拖动剖切线或移动万林艺术博物馆视角，就能直观体会建筑群如何利用山势高差与远山轮框形成空间错位美感。',
         ],
       },
       theResult: {
-        title: '验收成果与未测边界',
+        title: '最新成果与明确边界',
         bullets: [
-          'P3.2 终版实现 34 PASS / 0 FAIL / 4 NOT TESTED（0 HTTP 请求、0 Console 报错），覆盖 1440 / 768 / 390 三端视口与 XSS 转义检查。',
-          '明确将 Safari/Firefox 跨浏览器实测、物理纸张打印与低端安卓机持续帧率压测标为未测（NOT TESTED），绝不虚标全平台通过。',
+          '完成新版全套交互网页与 4 页平面作品介绍册定稿，整合 60 秒自动巡游、四季昼夜时钟及 2160×1500 像素高清明信片导出。',
+          '延续多轮自动化验收（1440 / 768 / 390 视口 0 请求 0 Console 报错）与人工美学审校。',
         ],
         honestyDisclaimer:
-          '披露说明：目前文档仅记录该项目为 Buddy 比赛「我的校园」主题参赛作品，未记录公开主办方获奖等级，故只展示真实版本与验收数据。',
+          '披露与模型边界：四项地理实验中的坡度、楼层与视线变化均为空间概念推演，未采用实测地形高程；当前材料仅记录该项目为 Buddy 比赛「我的校园」主题参赛作品，无公开获奖等级。',
       },
     },
     gallery: [
       {
-        id: 'lj-cover',
-        src: ljCoverImg,
-        alt: '珞珈漫游指南序章实景封面',
-        caption: '图 01｜序章「走进珞珈」：原创行政楼樱花实景摄影与建筑轮廓线视差入口',
+        id: 'lj-pdf-cover',
+        src: ljPdfCoverImg,
+        alt: '珞珈漫游指南作品介绍封面',
+        caption: '图 01｜作品介绍 P1：樱花与行政楼原创摄影 + 等高线拱门视觉定稿',
         provenance: 'real',
-        provenanceLabel: '真实渲染截图',
+        provenanceLabel: '新版作品介绍',
       },
       {
-        id: 'lj-mountain',
-        src: ljMountainImg,
-        alt: '7 层纸雕等高线山体主舞台',
-        caption: '图 02｜P3.2 7 层纸雕等高线可旋转山体舞台（0 三角面，纯 SVG + JS 实现）',
+        id: 'lj-pdf-paper',
+        src: ljPdfPaperImg,
+        alt: 'Paper Campus 七景纸雕山体与樱花大道两种看法',
+        caption: '图 02｜作品介绍 P2（Paper Campus）：7 层纸雕等高线武大七景与樱花大道「树冠疏朗 vs 树冠合拢」空间切换',
         provenance: 'real',
-        provenanceLabel: '真实渲染截图',
+        provenanceLabel: '新版作品介绍',
       },
       {
-        id: 'lj-compare',
-        src: ljCompareImg,
-        alt: 'P3.1 与 P3.2 山体迭代对比',
-        caption: '图 03｜迭代对比：P3.1 低多边形三角面片（左）向 P3.2 纸雕等高线（右）的体验重构',
+        id: 'lj-pdf-terrain',
+        src: ljPdfTerrainImg,
+        alt: 'Terrain Studies 四项交互山地实验室',
+        caption: '图 03｜作品介绍 P3（Terrain Studies）：01 剖开山体 / 02 选址建馆 / 03 造樱顶 / 04 借山入景及概念推演声明',
         provenance: 'real',
-        provenanceLabel: '真实渲染截图',
+        provenanceLabel: '新版作品介绍',
+      },
+      {
+        id: 'lj-pdf-postcard',
+        src: ljPdfPostcardImg,
+        alt: '珞珈邮局明信片导出与四季昼夜时钟',
+        caption: '图 04｜作品介绍 P4（A Postcard Home）：四季昼夜时钟切换与 2160×1500 PNG 纪念明信片导出实例',
+        provenance: 'real',
+        provenanceLabel: '新版作品介绍',
       },
       {
         id: 'lj-visitor',
         src: ljVisitorImg,
-        alt: '行政楼普通游客视角卡片',
-        caption: '图 04｜图鉴卡片「普通游客视角」：实景摄影、双段叙事与感想持久化交互',
+        alt: '行政楼普通游客视角卡片实机图',
+        caption: '图 05｜系统实机页面：地标卡片「普通游客视角」实景照片与感想持久化交互',
         provenance: 'real',
-        provenanceLabel: '真实渲染截图',
+        provenanceLabel: '系统实机截图',
       },
       {
         id: 'lj-geo',
         src: ljGeoImg,
-        alt: '行政楼地理观察者视角卡片',
-        caption: '图 05｜图鉴卡片「地理观察者视角」：显式标注“概念关系，非测量”',
+        alt: '行政楼地理观察者视角卡片实机图',
+        caption: '图 06｜系统实机页面：地标卡片「地理观察者视角」与“概念关系，非测量”边界提示',
         provenance: 'real',
-        provenanceLabel: '真实渲染截图',
+        provenanceLabel: '系统实机截图',
       },
     ],
   },
@@ -646,10 +756,20 @@ export const PROJECTS: ProjectItem[] = [
     },
     provenanceSummary: {
       badge: 'CONCEPT STUDIO VISUAL',
+      shortCaption: '概念视觉 · 隐私实拍未公开',
       isReal: false,
       note: '原项目实拍生成的 9 张照片与 2 段视频全部包含创作者本人面容与宿舍实景，已依隐私原则隔离，此处使用韩国照相馆风概念视觉展示。',
     },
     coverImage: pinkAuraConceptImg,
+    actions: [
+      {
+        label: '下载开源源码包 (ZIP · 已脱敏) ⬇',
+        href: 'downloads/pink-aura-cam-gesture-studio.zip',
+        downloadName: 'pink-aura-cam-gesture-studio.zip',
+        hint: '已剥离 .env.local 私密密钥并附 .env.example（解压后 npm install && npm run dev 本地运行）；GitHub 仓推送包已备妥待发布',
+        variant: 'dark',
+      },
+    ],
     featuredDetailDepth: 'standard',
     metrics: [
       { label: '端云组合能力', value: '6×4×3×4', note: '6 滤镜 × 4 手势 × 3 画笔 × 4 四格主题' },
@@ -717,7 +837,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'PROTOTYPE',
     statusDetail: 'Chrome / Edge Manifest V3 v1.0.0 代码完成，暂缺运行截图',
     categories: ['DIGITAL PRODUCTS'],
-    primaryCategoryLabel: '轻量化效率工具 / 浏览器扩展',
+    primaryCategoryLabel: '英文划词即现中日双语卡片',
     oneLiner: '划选英文后轻按空格，在原文旁同时唤醒中文与日文释义的零干扰卡片。',
     role: '产品范围定义、防打扰交互设计及 Manifest V3 轻量实现',
     coreFeatures: [
@@ -737,10 +857,20 @@ export const PROJECTS: ProjectItem[] = [
     },
     provenanceSummary: {
       badge: 'SPECIMEN POSTER · CODE ONLY',
+      shortCaption: '概念字典排版 · 暂缺实机截图',
       isReal: false,
-      note: '仓库为 7 个零依赖纯原生源码文件，暂未留存扩展截图；严格注明使用传统机器翻译（NMT）接口，未包装为大模型应用。',
+      note: '仓库为纯原生源码文件，暂未留存扩展截图；严格注明使用传统机器翻译（NMT）接口，未包装为大模型应用。',
     },
     featuredDetailDepth: 'standard',
+    actions: [
+      {
+        label: '下载 Chrome / Edge 扩展包 (.zip) ⬇',
+        href: 'downloads/word-bridge.zip',
+        downloadName: 'word-bridge.zip',
+        hint: '解压后打开 chrome://extensions → 开启右上角「开发者模式」→ 加载已解压的扩展程序即可使用；GitHub 仓推送包已备妥',
+        variant: 'dark',
+      },
+    ],
     metrics: [
       { label: '代码体量', value: '7 文件 / 471 行', note: '零构建工具、零第三方运行时依赖' },
       { label: '翻译服务商', value: '3 种 NMT', note: 'MyMemory / DeepL / Azure Translator' },

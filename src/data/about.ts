@@ -5,7 +5,8 @@ export interface ResumeTrack {
   targetRoles: string[];
   summary: string;
   highlights: string[];
-  sourceFilename: string;
+  pdfUrl: string;
+  pdfFileName: string;
 }
 
 export const CREATOR_PROFILE = {
@@ -104,22 +105,23 @@ export const CREATOR_PROFILE = {
 export const RESUME_TRACKS: ResumeTrack[] = [
   {
     id: 'product-ai',
-    track: 'TRACK 01 · 互联网产品 / AI 产品',
-    version: 'V1.5（本地档案已核验）',
+    track: '方向一 · 互联网产品 / AI 产品',
+    version: 'V1.5',
     targetRoles: ['互联网产品经理实习生', 'AI 产品经理实习生', '空间/地理智能产品'],
     summary:
       '主推《空域智衡》三维协同决策系统与《Travel My Way》本地优先旅行规划 App，突出需求拆解、AI 抽取基准评测、Human-in-the-Loop 护栏设计与真机闭环交付。',
     highlights: [
       '空域智衡：5 大业务模块、24.86 万体素、全国总决赛晋级',
-      'Travel My Way：20 移动路由、3 轮抽取评测、Android 真机验收 PASS',
+      'Travel My Way：20 移动路由、3 轮抽取评测、Android 真机验收通过',
       '翔霖小站 & 珞珈漫游指南：UGC 社区治理与空间叙事交互',
     ],
-    sourceFilename: '姚嘉妮_产品与AI产品实习简历_V1.5.pdf',
+    pdfUrl: 'resumes/姚嘉妮_产品与AI产品实习简历_V1.5.pdf',
+    pdfFileName: '姚嘉妮_产品与AI产品实习简历_V1.5.pdf',
   },
   {
     id: 'brand-ops',
-    track: 'TRACK 02 · 品牌市场 / 商业运营 / 商品企划',
-    version: 'V1.2（本地档案已核验）',
+    track: '方向二 · 品牌市场 / 商业运营 / 商品企划',
+    version: 'V1.2',
     targetRoles: ['品牌市场实习生', '商业运营实习生', '商品企划 / 内容运营'],
     summary:
       '围绕消费洞察与活动企划，整合小红书 REDSCHOOL 校园快闪提案、Hollister 门店陈列与履约观察、茶颜悦色一线体验，以及《翔霖小站》UGC 社群共创经验。',
@@ -128,12 +130,13 @@ export const RESUME_TRACKS: ResumeTrack[] = [
       'Hollister：个性化搭配推荐、陈列维护与仓店流转观察',
       '校园与社群：89 人面试大赛统筹、8 页共创社区规则设计',
     ],
-    sourceFilename: '姚嘉妮_品牌市场与商业运营实习简历_V1.2.pdf',
+    pdfUrl: 'resumes/姚嘉妮_品牌市场与商业运营实习简历_V1.2.pdf',
+    pdfFileName: '姚嘉妮_品牌市场与商业运营实习简历_V1.2.pdf',
   },
   {
     id: 'pm-general',
-    track: 'TRACK 03 · 综合商业 / 项目管理',
-    version: 'V1.0（本地档案已核验）',
+    track: '方向三 · 综合商业 / 项目管理',
+    version: 'V1.0',
     targetRoles: ['项目管理实习生', '综合商业 / 战略运营实习生'],
     summary:
       '强调复杂跨团队项目推进力、标书/报告体系化撰写、多源数据分析与跨学科资源协调能力，涵盖低空经济与流域生态科研实践及学生组织管理。',
@@ -142,9 +145,10 @@ export const RESUME_TRACKS: ResumeTrack[] = [
       '武大研会职发部 & 兰大院学生会主席：跨院企联动与大型活动执行',
       '数字化工具：独立以多 Agent 协作落地多款可运行数字原型',
     ],
-    sourceFilename: '姚嘉妮_综合商业与项目管理实习简历_V1.0.pdf',
+    pdfUrl: 'resumes/姚嘉妮_综合商业与项目管理实习简历_V1.0.pdf',
+    pdfFileName: '姚嘉妮_综合商业与项目管理实习简历_V1.0.pdf',
   },
 ];
 
 export const PRIVACY_PREVIEW_NOTE =
-  '隐私保护提示：完整 PDF 简历包含个人手机号、私人邮箱与证件照，按 P1 安全边界规定，未在公开原型中直接提供无脱敏下载或暴露私人联系方式；待网站所有者确认公开脱敏版本与联系渠道后即可一键挂载。';
+  '三份不同投递方向的完整 PDF 简历已由本人确认接入在线预览与下载；对外公网分享链接前，若希望仅向陌生访客隐藏个人手机号，可随时替换为脱敏联系版 PDF。';

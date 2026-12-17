@@ -1,30 +1,38 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useSearchParams } from 'react-router-dom';
 import { LEFT_NAV_ITEMS } from '../../data/brand';
 import { useSaved } from '../../context/SavedContext';
-import { BrandWordmark, HeartIcon } from '../brand/BrandMarks';
+import { BrandWordmark, HeartIcon, LogoCandidateId } from '../brand/BrandMarks';
+
+const LOGO_PARAM_MAP: Record<string, LogoCandidateId> = {
+  '1': 'editorial',
+  '2': 'woven',
+  '3': 'archive',
+  editorial: 'editorial',
+  woven: 'woven',
+  archive: 'archive',
+};
 
 export function SiteHeader() {
   const { savedSlugs, setDrawerOpen } = useSaved();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchParams] = useSearchParams();
+
+  const logoParam = searchParams.get('logo');
+  const activeLogoVariant: LogoCandidateId =
+    (logoParam && LOGO_PARAM_MAP[logoParam]) || 'editorial';
 
   return (
     <>
       <div className="ticker-bar" aria-hidden="true">
         <div className="ticker-track">
           {[0, 1].map((dup) => (
-            <div key={dup} style={{ display: 'inline-flex', gap: 28 }}>
-              <span>
-                <i className="ticker-dot" /> ISSUE 001 — WINTER / 2026
-              </span>
-              <span>NOT JUST ONE THING. · 我不止一种可能</span>
-              <span>
-                <i className="ticker-dot" /> LOVE → NOTICE → MAKE
-              </span>
-              <span>MADE OUT OF CURIOSITY · 收集我喜欢的，创造我想要的</span>
-              <span>
-                <i className="ticker-dot" /> NOT FOR SALE, JUST FOR FUN · LIFE IN BETA
-              </span>
+            <div key={dup} style={{ display: 'inline-flex', gap: 36 }}>
+              <span>ISSUE 001 — WINTER / 2026</span>
+              <span>★ NOT JUST ONE THING.</span>
+              <span>MADE OUT OF CURIOSITY</span>
+              <span>★ LOVE → NOTICE → MAKE</span>
+              <span>NOT FOR SALE · JUST FOR FUN</span>
             </div>
           ))}
         </div>
@@ -63,25 +71,14 @@ export function SiteHeader() {
                   }
                 >
                   {item.label}
-                  {item.badge && (
-                    <span
-                      style={{
-                        background: '#344B32',
-                        color: '#BDDB68',
-                        padding: '1px 4px',
-                        fontSize: 9,
-                      }}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
+                  {item.badge && <span className="nav-dot-badge" aria-hidden="true" />}
                 </NavLink>
               ))}
             </nav>
           </div>
 
           <Link to="/" className="header-center-logo" aria-label="JIANI'S CURIOSITY SHOP 首页">
-            <BrandWordmark />
+            <BrandWordmark variant={activeLogoVariant} />
           </Link>
 
           <div className="header-utilities">
@@ -93,6 +90,7 @@ export function SiteHeader() {
             </NavLink>
 
             <Link to="/about#cv" className="cv-pill-link">
+              <span className="cv-dot" aria-hidden="true" />
               <span>CV</span>
               <span className="cv-extra">/ PORTFOLIO</span>
             </Link>
@@ -102,7 +100,7 @@ export function SiteHeader() {
               className="icon-action-btn"
               onClick={() => setDrawerOpen(true)}
               aria-label={`查看已收藏作品（当前 ${savedSlugs.length} 件）`}
-              title="我的灵感收藏夹"
+              title="我的收藏清单"
             >
               <HeartIcon filled={savedSlugs.length > 0} size={17} />
               {savedSlugs.length > 0 && (
@@ -136,7 +134,7 @@ export function SiteHeader() {
               }}
             >
               <span className="mono" style={{ fontSize: 12, fontWeight: 700 }}>
-                MENU / ISSUE 001
+                ISSUE 001 / MENU
               </span>
               <button
                 type="button"
@@ -179,7 +177,7 @@ export function SiteHeader() {
                   <span>{item.label}</span>
                   {item.isArchive && (
                     <span className="mono" style={{ fontSize: 10, color: '#777' }}>
-                      WIP 栏目预留
+                      ARCHIVE
                     </span>
                   )}
                 </Link>
@@ -205,7 +203,7 @@ export function SiteHeader() {
                   textAlign: 'center',
                 }}
               >
-                CV / 简历与求职作品入口 →
+                CV / PORTFOLIO 入口 →
               </Link>
             </div>
           </nav>

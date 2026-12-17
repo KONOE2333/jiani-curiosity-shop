@@ -4,6 +4,7 @@ import { getProjectBySlug, PROJECTS } from '../data/projects';
 import { useSaved } from '../context/SavedContext';
 import { HeartIcon } from '../components/brand/BrandMarks';
 import { ProjectCoverPoster } from '../components/project/ProjectCoverPoster';
+import { withBase } from '../utils/paths';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -21,7 +22,7 @@ export function ProjectDetailPage() {
       <div className="container" style={{ paddingBlock: 72 }}>
         <h1 className="section-title">未找到该作品条目</h1>
         <p style={{ margin: '12px 0 24px', color: '#585852' }}>
-          你可以返回 SHOP ALL 目录查看当前已发布的全部 6 项创作。
+          你可以返回 SHOP ALL 目录查看当前已发布的全部作品。
         </p>
         <Link to="/shop" className="btn-editorial-primary">
           返回 SHOP ALL →
@@ -59,21 +60,10 @@ export function ProjectDetailPage() {
         >
           <div>
             <Link to="/">HOME</Link> / <Link to="/shop">SHOP ALL</Link> /{' '}
-            <strong>
-              {project.code} {project.title}
-            </strong>
+            <strong>{project.title}</strong>
           </div>
-          <span
-            style={{
-              padding: '2px 8px',
-              background: project.featuredDetailDepth === 'flagship' ? '#BDDB68' : '#E8E3D5',
-              border: '1px solid #222',
-              fontWeight: 700,
-            }}
-          >
-            {project.featuredDetailDepth === 'flagship'
-              ? 'P1 FLAGSHIP CASE STUDY · 深度案例'
-              : 'P1 VERIFIED CASE FILE · 核心结构已建'}
+          <span style={{ color: '#585852' }}>
+            {project.code} · {project.year}
           </span>
         </div>
       </div>
@@ -103,7 +93,7 @@ export function ProjectDetailPage() {
                 fontWeight: 700,
               }}
             >
-              {activeMedia ? activeMedia.provenanceLabel : project.provenanceSummary.badge}
+              {activeMedia ? activeMedia.provenanceLabel : project.provenanceSummary.shortCaption}
             </span>
           </div>
 
@@ -138,12 +128,12 @@ export function ProjectDetailPage() {
                       left: 4,
                       bottom: 4,
                       fontSize: 9,
-                      padding: '1px 4px',
-                      background: 'rgba(20,20,18,0.85)',
-                      color: item.provenance === 'real' ? '#BDDB68' : '#F5F1E7',
+                      padding: '1px 5px',
+                      background: 'rgba(20,20,18,0.84)',
+                      color: '#F5F1E7',
                     }}
                   >
-                    0{idx + 1} · {item.provenance === 'real' ? 'REAL' : 'CONCEPT'}
+                    0{idx + 1}
                   </span>
                 </button>
               ))}
@@ -218,6 +208,27 @@ export function ProjectDetailPage() {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {project.actions?.map((act) => {
+              const resolvedHref = act.href.startsWith('http') ? act.href : withBase(act.href);
+              return (
+                <a
+                  key={act.label}
+                  href={resolvedHref}
+                  target={act.external ? '_blank' : undefined}
+                  rel={act.external ? 'noopener noreferrer' : undefined}
+                  download={act.downloadName}
+                  className="btn-editorial-primary"
+                  style={
+                    act.variant === 'dark'
+                      ? { background: '#222222', color: '#BDDB68' }
+                      : { background: '#F5F1E7', color: '#222222' }
+                  }
+                >
+                  {act.label}
+                </a>
+              );
+            })}
+
             <button
               type="button"
               onClick={() => toggleSaved(project.slug)}
@@ -235,6 +246,18 @@ export function ProjectDetailPage() {
               阅读完整案例拆解 ↓
             </a>
           </div>
+
+          {project.actions?.some((a) => a.hint) && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {project.actions
+                .filter((a) => a.hint)
+                .map((a) => (
+                  <p key={a.label} style={{ margin: 0, fontSize: 12, color: '#585852', lineHeight: 1.5 }}>
+                    ✦ {a.hint}
+                  </p>
+                ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -398,7 +421,7 @@ export function ProjectDetailPage() {
           </ul>
           <div
             style={{
-              border: '1.5px dashed #222',
+              border: '1px dashed #222',
               background: '#FFFFFF',
               padding: '12px 14px',
               fontSize: 13,
@@ -412,7 +435,7 @@ export function ProjectDetailPage() {
 
         {/* Gallery & Pending Real Slots */}
         <article className="pdp-story-block full-span" style={{ background: '#FFFFFF' }}>
-          <h2>06 / GALLERY — 作品画册与素材性质标注</h2>
+          <h2>06 / GALLERY — 作品画册与素材说明</h2>
           {project.gallery.length > 0 ? (
             <div
               style={{
@@ -463,7 +486,7 @@ export function ProjectDetailPage() {
             </div>
           ) : (
             <p style={{ fontSize: 13.5, color: '#585852' }}>
-              本项目仓库当前为纯代码实现，暂未保存界面运行截图（已在下方诚实列出待补截屏清单）。
+              本项目当前为纯代码实现，暂未补充运行界面截屏（已在下方列出待补图说明）。
             </p>
           )}
 
@@ -471,13 +494,13 @@ export function ProjectDetailPage() {
             <div
               style={{
                 marginTop: 20,
-                border: '1.5px dashed #344B32',
+                border: '1px dashed #344B32',
                 background: '#FAF8F2',
                 padding: 16,
               }}
             >
               <div className="mono" style={{ fontSize: 11, fontWeight: 700, color: '#344B32', marginBottom: 8 }}>
-                PENDING REAL SCREENSHOTS · 待补充真实界面截图槽位（不伪造假界面）
+                待补充真实画面说明
               </div>
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.7, color: '#444' }}>
                 {project.pendingMediaSlots.map((slot) => (
@@ -510,7 +533,7 @@ export function ProjectDetailPage() {
         >
           <div>
             <div className="mono" style={{ fontSize: 11, fontWeight: 700 }}>
-              07 / NEXT PROJECT — 下一个创作系列
+              NEXT PROJECT
             </div>
             <div style={{ fontSize: 24, fontWeight: 900, marginTop: 4 }}>
               {nextProject.code} · {nextProject.title}

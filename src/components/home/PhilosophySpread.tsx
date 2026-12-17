@@ -9,27 +9,27 @@ export function PhilosophySpread() {
         <div className="philosophy-grid">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <CuriositySeal size={84} />
+              <CuriositySeal size={82} />
               <div>
                 <p className="section-eyebrow" style={{ marginBottom: 4 }}>
-                  CREATIVE METHOD · 创作方法论
+                  CREATIVE METHOD
                 </p>
-                <h2 className="section-title" style={{ fontSize: 'clamp(26px, 3.2vw, 40px)' }}>
+                <h2 className="section-title" style={{ fontSize: 'clamp(26px, 3.2vw, 38px)' }}>
                   LOVE → NOTICE → MAKE
                 </h2>
               </div>
             </div>
 
-            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.75, color: '#2E2E2A', maxWidth: '46ch' }}>
-              我不把自己只定义为自然地理研究生、AI 工具玩家或求职者。因为喜欢某些具体而鲜活的事物，所以开始长久观察它们；因为观察到真实场景里的断层，于是动手把想法做成可以点击、触摸和验证的作品。
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.75, color: '#2E2E2A', maxWidth: '44ch' }}>
+              因为喜欢某些具体而鲜活的事物，所以开始观察它们；因为留意到日常体验里的断层，于是试着把好奇心做成真正可点击、可游走的作品。
             </p>
 
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
               <Link to="/about" className="btn-editorial-primary">
-                READ CREATOR STORY →
+                ABOUT THE CREATOR →
               </Link>
               <span className="hand-note" style={{ fontSize: 16, color: '#344B32' }}>
-                “Things I love. Things I notice. Things I make.”
+                “收集我喜欢的，创造我想要的。”
               </span>
             </div>
           </div>

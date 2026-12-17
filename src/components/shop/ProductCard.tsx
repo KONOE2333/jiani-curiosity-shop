@@ -17,10 +17,6 @@ export function ProductCard({ project }: { project: ProjectItem }) {
   return (
     <article className="product-card">
       <div className="product-media-box">
-        <span className={`product-provenance-chip ${project.provenanceSummary.isReal ? 'real' : ''}`}>
-          {project.provenanceSummary.badge}
-        </span>
-
         <button
           type="button"
           className={`bookmark-corner-btn ${saved ? 'saved' : ''}`}
@@ -47,18 +43,15 @@ export function ProductCard({ project }: { project: ProjectItem }) {
                   flex: 1,
                   background: project.posterTheme.bg,
                   color: project.posterTheme.ink,
-                  padding: 20,
+                  padding: 22,
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
                   gap: 10,
                 }}
               >
-                <span className="mono" style={{ fontSize: 10, opacity: 0.78 }}>
-                  QUICK PREVIEW // {project.code}
-                </span>
-                <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6 }}>{project.oneLiner}</p>
-                <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, lineHeight: 1.55 }}>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.65 }}>{project.oneLiner}</p>
+                <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, lineHeight: 1.6 }}>
                   {project.coreFeatures.slice(0, 3).map((feat) => (
                     <li key={feat}>{feat}</li>
                   ))}
@@ -78,7 +71,7 @@ export function ProductCard({ project }: { project: ProjectItem }) {
                   color: '#BDDB68',
                 }}
               >
-                OPEN →
+                VIEW →
               </span>
             </div>
           </div>
@@ -86,30 +79,24 @@ export function ProductCard({ project }: { project: ProjectItem }) {
       </div>
 
       <div className="product-info-body">
-        <div className="product-meta-top">
-          <span>
-            {project.code} · {project.year}
-          </span>
-          <span className={`product-status-badge ${getStatusClass(project.status)}`}>
-            {project.status}
+        <div className="product-title-row">
+          <Link to={`/projects/${project.slug}`} className="product-title-link">
+            <span>{project.title}</span>
+          </Link>
+          <span className="mono" style={{ fontSize: 10.5, color: '#6E6E66' }}>
+            {project.year}
           </span>
         </div>
 
-        <Link to={`/projects/${project.slug}`} className="product-title-link">
-          <span>{project.title}</span>
-          <span className="mono" style={{ fontSize: 11, color: '#666' }}>
-            ↗
-          </span>
-        </Link>
-
         <p className="product-tagline">{project.primaryCategoryLabel}</p>
 
-        <div className="product-tags-row">
-          {project.categories.map((cat) => (
-            <span key={cat} className="mini-tag">
-              {cat}
-            </span>
-          ))}
+        <div className="product-footer-meta">
+          <span className={`product-status-badge ${getStatusClass(project.status)}`}>
+            {project.status}
+          </span>
+          <span className="product-provenance-inline">
+            {project.provenanceSummary.shortCaption}
+          </span>
         </div>
       </div>
     </article>
