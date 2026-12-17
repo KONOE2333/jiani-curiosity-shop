@@ -763,11 +763,16 @@ export const PROJECTS: ProjectItem[] = [
     coverImage: pinkAuraConceptImg,
     actions: [
       {
+        label: '前往 GitHub 开源仓库 ↗',
+        href: 'https://github.com/KONOE2333/pink-aura-cam',
+        external: true,
+        variant: 'dark',
+      },
+      {
         label: '下载开源源码包 (ZIP · 已脱敏) ⬇',
         href: 'downloads/pink-aura-cam-gesture-studio.zip',
         downloadName: 'pink-aura-cam-gesture-studio.zip',
-        hint: '已剥离 .env.local 私密密钥并附 .env.example（解压后 npm install && npm run dev 本地运行）；GitHub 仓推送包已备妥待发布',
-        variant: 'dark',
+        hint: '已剥离 .env.local 私密密钥并附 .env.example（解压或 clone 后 npm install && npm run dev 本地运行）',
       },
     ],
     featuredDetailDepth: 'standard',
@@ -864,11 +869,16 @@ export const PROJECTS: ProjectItem[] = [
     featuredDetailDepth: 'standard',
     actions: [
       {
+        label: '前往 GitHub 仓库下载 ↗',
+        href: 'https://github.com/KONOE2333/word-bridge',
+        external: true,
+        variant: 'dark',
+      },
+      {
         label: '下载 Chrome / Edge 扩展包 (.zip) ⬇',
         href: 'downloads/word-bridge.zip',
         downloadName: 'word-bridge.zip',
-        hint: '解压后打开 chrome://extensions → 开启右上角「开发者模式」→ 加载已解压的扩展程序即可使用；GitHub 仓推送包已备妥',
-        variant: 'dark',
+        hint: '下载解压后打开 chrome://extensions → 开启右上角「开发者模式」→ 加载已解压的扩展程序即可立刻使用',
       },
     ],
     metrics: [
